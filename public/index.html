@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My Rugby Road Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ BRAND THEME (from The Rugby Road Map) ============ */
+:root {
+  --font-display: "Anton", "Oswald", Impact, sans-serif;  /* big condensed capitals */
+  --font-label: "Oswald", sans-serif;                     /* small caps subtitles */
+  --font-body: "Montserrat", system-ui, sans-serif;
+
+  --teal:       #005058;
+  --teal-dark:  #002a30;
+  --teal-mid:   #0d6168;
+  --gold:       #f6d555;   /* on teal */
+  --gold-deep:  #d9ae1e;   /* on light backgrounds */
+  --sage:       #9cb59c;
+  --ink:        #111111;
+  --bg:         #f3f3f3;
+  --card:       #ffffff;
+  --muted:      #66707a;
+  --line:       #e1e4e6;
+
+  --green:  #4caf7a;
+  --amber:  #f0b429;
+  --red:    #e5484d;
+}
+/* =============================================================== */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  background: linear-gradient(180deg, #ffffff 0, var(--bg) 520px) no-repeat, var(--bg);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 64px; }
+.pre { white-space: pre-line; }
+.display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; }
+.label { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .14em; font-weight: 400; }
+
+/* teal surface used everywhere, like the road map boxes */
+.teal {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  color: #fff; border-radius: 10px;
+  box-shadow: 0 10px 24px -12px rgba(0,40,48,.55), 0 2px 4px rgba(0,0,0,.12);
+}
+
+/* ---------- header ---------- */
+.brandline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brandline .label { font-size: 12px; color: var(--muted); }
+.title { font-size: clamp(44px, 9vw, 88px); margin-top: 10px; }
+.title .gold { color: var(--gold-deep); }
+.subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 34em; }
+.statusbar { display: flex; flex-wrap: wrap; gap: 0; margin-top: 22px; padding: 0; overflow: hidden; }
+.statusbar > div { padding: 12px 18px; border-right: 1px solid rgba(255,255,255,.12); }
+.statusbar > div:last-child { border-right: 0; }
+.statusbar .k { font-size: 11px; color: var(--sage); display: block; }
+.statusbar .v { font-family: var(--font-display); font-size: 22px; color: var(--gold); text-transform: uppercase; line-height: 1.1; }
+
+section { margin-top: 40px; }
+.sec-title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; margin-bottom: 14px; }
+.sec-title h2 { white-space: nowrap; }
+.sec-title h2 { font-size: 30px; }
+.sec-title .label { font-size: 12px; color: var(--muted); }
+
+/* ---------- road map ---------- */
+.mapcard { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 10px 24px -16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.08); }
+.journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.step { appearance: none; font: inherit; cursor: pointer; text-align: center; padding: 14px 6px 12px; border-radius: 12px;
+  border: 2px dashed #c9d2d3; background: transparent; color: var(--muted); position: relative; transition: transform .15s ease, box-shadow .15s ease; }
+.step .ic { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1; margin-bottom: 6px; }
+.step .nm { display: block; font-family: var(--font-display); text-transform: uppercase; font-size: 17px; letter-spacing: .02em; line-height: 1.05; }
+.step .sb { display: block; font-family: var(--font-label); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
+.step.done { border: 2px solid var(--teal); background: var(--teal); color: var(--sage); }
+.step.done .nm { color: #fff; }
+.step.now { border: 2px solid var(--teal-dark); background: var(--gold); color: var(--teal-dark); box-shadow: 0 8px 18px -8px rgba(0,40,48,.55); transform: translateY(-3px); }
+.step:hover { transform: translateY(-2px); }
+.step.now:hover { transform: translateY(-4px); }
+.step[aria-expanded="true"]::after { content: ""; position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%);
+  border: 8px solid transparent; border-top-color: var(--teal-dark); }
+.step.done[aria-expanded="true"]::after { border-top-color: var(--teal); }
+.step:not(.done):not(.now)[aria-expanded="true"] { border-style: solid; border-color: var(--teal); color: var(--teal); }
+.panel { margin-top: 16px; padding: 16px 18px 18px; display: none; }
+.panel.open { display: block; animation: drop .2s ease; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.panel .label { font-size: 11px; color: var(--sage); }
+.panel .display { color: var(--gold); font-size: 22px; margin: 2px 0 2px; }
+.panel .hint { font-size: 13px; color: #d6e4e4; margin: 0; }
+.circles { display: flex; justify-content: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.circle { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 4px;
+  font-family: var(--font-display); font-size: 13px; line-height: 1.05; color: var(--gold); text-transform: uppercase;
+  border: 2px solid rgba(246,213,85,.35); background: rgba(255,255,255,.04); }
+.circle.now { background: var(--gold); color: var(--teal-dark); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(246,213,85,.3); }
+.loop { text-align: center; font-size: 12px; color: var(--sage); margin-top: 12px; }
+.progress { margin-top: 22px; }
+.bar { height: 10px; border-radius: 99px; background: #dfe4e5; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--teal-mid)); transition: width 1s ease; position: relative; }
+.bar > i::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 10px; border-radius: 99px; background: var(--gold); }
+.barlabel { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- player card ---------- */
+.pc-wrap { display: flex; flex-direction: column; align-items: center; }
+.pc-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.pc-tab { appearance: none; font-family: var(--font-label); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  padding: 7px 14px; border-radius: 99px; border: 2px solid var(--teal); background: #fff; color: var(--teal); }
+.pc-tab[aria-pressed="true"] { background: var(--teal); color: var(--gold); }
+.pcard { --mint: #63c2b4; width: 100%; max-width: 440px; border: 7px solid var(--mint); border-radius: 22px; padding: 16px 16px 12px; color: #fff;
+  background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.05), transparent 40%), radial-gradient(circle at 80% 90%, rgba(99,194,180,.08), transparent 45%), #141b1c;
+  box-shadow: 0 24px 40px -20px rgba(0,30,34,.7); }
+.pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pc-name { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--gold); text-transform: uppercase; margin: 0; }
+.pc-sub { font-size: 12px; color: var(--mint); margin-top: 4px; font-weight: 600; }
+.pc-meta { font-family: var(--font-label); font-size: 10px; letter-spacing: .12em; color: #9aa7a8; margin-top: 3px; text-transform: uppercase; }
+.pc-ovr { background: var(--mint); color: #0d2224; border-radius: 10px; padding: 6px 10px 4px; text-align: center; min-width: 64px; }
+.pc-ovr b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; }
+.pc-ovr span { font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.pc-photo { margin-top: 12px; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; border: 3px solid #fff; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); display: grid; place-items: center; }
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); display: block; }
+.pc-photo .ini { font-family: var(--font-display); font-size: 84px; color: var(--gold); opacity: .9; }
+.pc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.pc-h { font-family: var(--font-display); font-size: 15px; color: var(--gold); text-transform: uppercase; margin: 0 0 6px; letter-spacing: .02em; }
+.pc-row { margin-bottom: 7px; }
+.pc-row .t { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pc-row .t em { font-style: normal; font-weight: 600; color: var(--mint); }
+.pc-row .t em .up { color: var(--gold); }
+.pc-bar { position: relative; height: 5px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 3px; overflow: hidden; }
+.pc-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; }
+.pc-bar i.b { background: #2b6f69; }
+.pc-bar i.g { background: var(--gold); }
+.pc-tot { font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 8px; letter-spacing: .03em; }
+.pc-tot .up { color: var(--gold); }
+.pc-tot .n { display: block; font-family: var(--font-display); font-weight: 400; font-size: 18px; letter-spacing: .02em; margin-top: 1px; }
+.pc-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.pc-metrics b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+.pc-metrics span { font-size: 12px; color: #dfe9e9; }
+.pc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 9.5px; color: #9aa7a8; }
+.pc-foot .lg { display: inline-flex; gap: 10px; white-space: nowrap; }
+.pc-foot .lg > span { white-space: nowrap; }
+.pc-foot .lg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.pc-foot .handle { color: var(--mint); font-weight: 600; }
+@media (max-width: 400px) { .pc-name { font-size: 28px; } .pc-cols { gap: 12px; } }
+
+.pc-teaser { appearance: none; font: inherit; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 12px 16px; border: 0; color: #fff; }
+.pc-teaser .badge { background: #63c2b4; color: #0d2224; border-radius: 10px; padding: 6px 10px 4px; text-align: center; min-width: 58px; }
+.pc-teaser .badge b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; }
+.pc-teaser .badge span { font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.pc-teaser .txt { flex: 1; min-width: 0; }
+.pc-teaser .txt .display { color: var(--gold); font-size: 22px; }
+.pc-teaser .txt small { display: block; font-size: 13px; color: #d6e4e4; margin-top: 2px; }
+.pc-teaser .txt small .up { color: var(--gold); font-weight: 700; }
+.pc-teaser .go { font-family: var(--font-label); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.pc-teaser .go i { font-style: normal; display: inline-block; transition: transform .2s ease; }
+.pc-teaser[aria-expanded="true"] .go i { transform: rotate(180deg); }
+.pc-drawer { display: none; padding-top: 18px; }
+.pc-drawer.open { display: block; animation: drop .2s ease; }
+@media (max-width: 400px) { .pc-teaser .go span { display: none; } }
+
+/* ---------- goals ---------- */
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.goal { padding: 20px 22px; }
+.goal .label { font-size: 12px; color: var(--sage); }
+.goal .display { color: var(--gold); font-size: 26px; margin: 4px 0 10px; }
+.goal p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+.empty { color: rgba(255,255,255,.6); font-style: italic; font-weight: 400 !important; font-size: 15px !important; }
+
+/* ---------- daily targets ---------- */
+.g5 { grid-template-columns: repeat(5, 1fr); }
+.tile { background: var(--card); border: 2px solid var(--teal); border-radius: 14px; padding: 16px 8px 14px; text-align: center;
+  box-shadow: 4px 4px 0 var(--teal); }
+.tile .ico { font-size: 26px; line-height: 1; }
+.tile .big { font-family: var(--font-display); font-size: 40px; line-height: 1; margin-top: 8px; color: var(--teal-dark); }
+.tile .unit { font-family: var(--font-label); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.tile.hl { background: var(--gold); border-color: var(--teal-dark); box-shadow: 4px 4px 0 var(--teal-dark); }
+.tile.hl .unit { color: var(--teal-dark); }
+
+/* ---------- weekly targets ---------- */
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.wt { background: var(--card); border: 2px solid var(--teal); border-radius: 14px; padding: 16px 18px; box-shadow: 4px 4px 0 var(--teal); }
+.wt h3 { font-family: var(--font-body); font-weight: 700; font-size: 17px; margin: 0 0 6px; color: var(--teal-dark); display: flex; gap: 8px; align-items: center; }
+.wt p { margin: 0; font-size: 15px; color: #2a3236; }
+.focus { margin-top: 16px; padding: 18px 22px; border: 2px solid var(--teal-dark); border-radius: 14px; box-shadow: 4px 4px 0 var(--teal-dark); }
+.focus .display { color: var(--gold); font-size: 20px; margin-bottom: 6px; }
+.focus p { margin: 0; color: #eef5f5; }
+.focus .fp + .fp { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+.focus .fp b { color: var(--gold); font-weight: 700; }
+
+/* ---------- check-in ---------- */
+.ci { background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px -16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.08); }
+.ci-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 0; box-shadow: none; }
+.ci-head .display { color: var(--gold); font-size: 22px; }
+.ci-body { padding: 18px 20px 20px; display: grid; gap: 14px; }
+.light { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.1); font-size: 13px; font-weight: 600; color: #fff; }
+.light i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.light.Green i { background: var(--green); } .light.Yellow i { background: var(--amber); } .light.Red i { background: var(--red); }
+.two { display: grid; grid-template-columns: 1fr 150px; gap: 20px; align-items: center; }
+.meters { display: grid; gap: 10px; }
+.meter { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 10px; }
+.meter .label { font-size: 12px; color: var(--teal); font-weight: 500; }
+.pips { display: flex; gap: 5px; }
+.pips i { flex: 1; height: 12px; border-radius: 3px; background: #e3e8e9; }
+.pips i.on { background: var(--teal); }
+.ring { --p: 0; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto;
+  background: conic-gradient(var(--gold-deep) calc(var(--p) * 1%), #e3e8e9 0); }
+.ring > div { width: 92px; height: 92px; border-radius: 50%; background: var(--teal-dark); color: #fff; display: grid; place-items: center; text-align: center; }
+.ring b { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; color: var(--gold); display: block; }
+.ring span { font-family: var(--font-label); font-size: 10px; letter-spacing: .14em; color: var(--sage); text-transform: uppercase; }
+.note { border-radius: 8px; padding: 12px 16px; border-left: 5px solid var(--teal); background: #f2f6f6; }
+.note .label { font-size: 12px; color: var(--teal); font-weight: 500; display: block; margin-bottom: 2px; }
+.note p { margin: 0; }
+.note.win { border-left-color: var(--gold-deep); background: #fdf8e6; }
+.obj { font-size: 13px; color: var(--muted); margin: 0; }
+.obj b { color: var(--ink); }
+
+details.hist { background: var(--card); border-radius: 10px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+details.hist summary { cursor: pointer; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; list-style: none; }
+details.hist summary::-webkit-details-marker { display: none; }
+details.hist summary .display { font-size: 18px; color: var(--teal); }
+details.hist summary::after { content: "+"; font-family: var(--font-display); font-size: 22px; color: var(--teal); }
+details.hist[open] summary::after { content: "–"; }
+details.hist .ci-body { padding-top: 0; }
+details.hist .light { background: #eef2f2; color: var(--ink); }
+
+.msg { text-align: center; padding: 90px 20px; }
+.msg .display { font-size: 44px; }
+.msg p { color: var(--muted); max-width: 26em; margin: 12px auto 0; }
+.skeleton { height: 260px; border-radius: 10px; background: linear-gradient(90deg,#e6e9ea,#f4f6f6,#e6e9ea); background-size: 200% 100%; animation: sh 1.2s infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12px; }
+footer .label { color: var(--teal); }
+
+@media (max-width: 820px) { .g5 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .g5 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .g4 { grid-template-columns: 1fr; gap: 12px; }
+  .tile .big { font-size: 36px; }
+  .wrap { padding-top: 22px; }
+  .two { grid-template-columns: 1fr; }
+  .meter { grid-template-columns: 105px 1fr; }
+  .statusbar > div { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .circle { width: 64px; height: 64px; font-size: 12px; }
+  .journey { gap: 6px; }
+  .step { padding: 12px 2px 10px; }
+  .step .nm { font-size: 14px; }
+  .step .sb { font-size: 8.5px; letter-spacing: .08em; }
+  .mapcard { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .skeleton { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="skeleton"></div></div>
+
+<script>
+// ---- Brand name shown in the header and footer ----
+const BRAND = "Jaz Naylor Coaching";
+const HANDLE = "jaz.naylor.coaching";
+
+// The Rugby Road Map
+const STAGES = [
+  { key: "Calibration", kicker: "Start here", title: "Calibration", blocks: ["Ground week", "Calibration"] },
+  { key: "Prime",   kicker: "Pre-season", title: "Prime phase",   blocks: ["Prime", "Sharpen", "Peak"] },
+  { key: "Perform", kicker: "In-season",  title: "Perform phase", blocks: ["Perform", "Rest"] },
+  { key: "Unload",  kicker: "Off-season", title: "Unload phase",  blocks: ["Reload", "Reset", "Recover"] },
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) {
+    if (k === null || k === undefined || k === false) continue;
+    n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  return n;
+}
+const fmtDate = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const fmtShort = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+const lightText = { Green: "Going well", Yellow: "Okay, with support", Red: "Needs attention" };
+
+function message(title, body) {
+  $("#app").replaceChildren(el("div", { class: "msg" }, el("h1", { class: "display" }, title), el("p", {}, body)));
+}
+
+function secTitle(title, kicker) {
+  return el("div", { class: "sec-title" }, el("h2", { class: "display" }, title), kicker ? el("span", { class: "label" }, kicker) : null);
+}
+
+function pips(score) {
+  const w = el("div", { class: "pips" });
+  for (let i = 1; i <= 5; i++) w.append(el("i", { class: (score >= i ? "on" : "") + (score === i ? " top" : "") }));
+  return w;
+}
+
+function checkinBody(c, full) {
+  const out = [];
+  const meters = el("div", { class: "meters" },
+    el("div", { class: "meter" }, el("span", { class: "label" }, "Nutrition"), pips(c.scores.nutrition || 0)),
+    el("div", { class: "meter" }, el("span", { class: "label" }, "Sleep"), pips(c.scores.sleep || 0)),
+    el("div", { class: "meter" }, el("span", { class: "label" }, "Performance"), pips(c.scores.performance || 0)));
+  if (c.sessionsPlanned > 0) {
+    const pct = Math.min(100, Math.round((c.sessionsDone / c.sessionsPlanned) * 100));
+    out.push(el("div", { class: "two" }, meters,
+      el("div", { class: "ring", style: `--p:${pct}` }, el("div", {}, el("div", {}, el("b", {}, `${c.sessionsDone}/${c.sessionsPlanned}`), el("span", {}, "Sessions"))))));
+  } else out.push(meters);
+  if (c.wins) out.push(el("div", { class: "note win" }, el("span", { class: "label" }, "Wins"), el("p", { class: "pre" }, c.wins)));
+  if (c.workOns) out.push(el("div", { class: "note" }, el("span", { class: "label" }, "Work ons"), el("p", { class: "pre" }, c.workOns)));
+  if (full && c.phaseObjectives) out.push(el("p", { class: "obj" }, el("b", {}, "Phase objectives: "), c.phaseObjectives));
+  return out;
+}
+
+function roadMap(client) {
+  const phase = client.phase === "Ground week" ? "Calibration" : client.phase;
+  const idx = STAGES.findIndex(st => st.key === phase);
+  const blockNow = client.phase === "Ground week" ? "Ground week"
+    : (phase === "Calibration" ? "Calibration" : client.block);
+  const ICON = ["01", "02", "03", "04"];
+
+  const journey = el("div", { class: "journey", role: "tablist" });
+  const panels = el("div", {});
+  const buttons = [];
+
+  STAGES.forEach((st, i) => {
+    const state = idx < 0 ? "" : i < idx ? "done" : i === idx ? "now" : "";
+    const btn = el("button", { class: "step " + state, type: "button", "aria-expanded": "false", "aria-controls": "ph-" + i },
+      el("span", { class: "ic" }, state === "done" ? "✓" : ICON[i]),
+      el("span", { class: "nm" }, st.key),
+      el("span", { class: "sb" }, state === "now" ? "You are here" : st.kicker));
+    const panel = el("div", { class: "teal panel", id: "ph-" + i },
+      el("span", { class: "label" }, st.kicker),
+      el("h3", { class: "display" }, st.title),
+      el("p", { class: "hint" }, i === idx && blockNow ? `You're in the ${blockNow} block.`
+        : state === "done" ? "Done. Nice work." : `${st.blocks.length} blocks in this phase.`),
+      el("div", { class: "circles" }, st.blocks.map(b => el("div", { class: "circle" + (i === idx && b === blockNow ? " now" : "") }, b))),
+      st.key === "Unload" ? el("div", { class: "loop" }, "Unload leads back into Prime for the next season ↻") : null);
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      buttons.forEach((b, j) => { b.setAttribute("aria-expanded", "false"); panels.children[j].classList.remove("open"); });
+      if (!open) { btn.setAttribute("aria-expanded", "true"); panel.classList.add("open"); }
+    });
+    buttons.push(btn); journey.append(btn); panels.append(panel);
+  });
+  // current phase opens by default
+  if (idx >= 0) { buttons[idx].setAttribute("aria-expanded", "true"); panels.children[idx].classList.add("open"); }
+
+  const card = el("div", { class: "mapcard" }, journey, panels);
+  if (client.joined && client.programmeEnd) {
+    const s0 = new Date(client.joined).getTime(), e = new Date(client.programmeEnd).getTime();
+    const pct = Math.max(3, Math.min(100, Math.round(((Date.now() - s0) / (e - s0)) * 100)));
+    card.append(el("div", { class: "progress" },
+      el("div", { class: "bar" }, el("i", { "data-w": pct })),
+      el("div", { class: "barlabel" }, el("span", {}, fmtDate(client.joined)), el("span", {}, `${pct}% through`), el("span", {}, fmtDate(client.programmeEnd)))));
+  }
+  return card;
+}
+
+function playerCard(client, tests) {
+  const S6 = [["mindset","Mindset"],["energy","Energy"],["sleep","Sleep"],["nutrition","Nutrition"],["training","Training"],["recovery","Recovery"]];
+  const PF = [["speed","Speed"],["power","Power"],["strength","Strength"],["fitness","Fitness"],["skill","Skill"]];
+  const base = tests[0];
+  const vals = (t) => [...S6.map(([k]) => t.super6[k]), ...PF.map(([k]) => t.perf[k])].filter(v => typeof v === "number");
+  const ovr = (t) => { const v = vals(t); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const sum = (o, keys) => { const v = keys.map(([k]) => o[k]).filter(x => typeof x === "number"); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+  const wrap = el("div", { class: "pc-wrap" });
+  const tabs = el("div", { class: "pc-tabs" });
+  const slot = el("div", { style: "width:100%;display:flex;justify-content:center" });
+
+  function rows(group, keys, cur) {
+    return keys.filter(([k]) => typeof cur[group][k] === "number").map(([k, label]) => {
+      const now = cur[group][k], was = base[group][k];
+      const compare = cur !== base && typeof was === "number";
+      const lo = compare ? Math.min(was, now) : now;
+      return el("div", { class: "pc-row" },
+        el("div", { class: "t" }, el("span", {}, label),
+          el("em", {}, compare ? [String(was), " → ", el("span", { class: "up" }, String(now))] : String(now))),
+        el("div", { class: "pc-bar" },
+          compare && now > was ? el("i", { class: "g", style: `width:${now}%` }) : null,
+          el("i", { class: "b", style: `width:${lo}%` })));
+    });
+  }
+  function total(label, keys, group, cur) {
+    const now = sum(cur[group], keys), was = sum(base[group], keys);
+    if (now === null) return null;
+    return el("div", { class: "pc-tot" }, label,
+      el("span", { class: "n" }, cur !== base && was !== null ? [String(was), " → ", el("span", { class: "up" }, String(now))] : String(now)));
+  }
+  function draw(cur) {
+    const o = ovr(cur), d = cur !== base ? o - ovr(base) : 0;
+    const initials = (client.fullName || client.firstName).split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    const sub = [client.position, client.number ? "#" + client.number : null].filter(Boolean).join("  ·  ");
+    const meta = [client.age ? "Age " + client.age : null, client.heightCm ? "Ht " + client.heightCm + "cm" : null, cur.weight ? "Wt " + cur.weight + "kg" : null].filter(Boolean).join("  ·  ");
+    const mets = cur.metrics.map(m => {
+      const was = cur !== base ? base.metrics.find(b => b.name.toLowerCase() === m.name.toLowerCase()) : null;
+      return el("div", {}, el("b", {}, m.name), el("span", {}, was && was.result !== m.result ? `${was.result} → ${m.result}` : m.result));
+    });
+    slot.replaceChildren(el("div", { class: "pcard" },
+      el("div", { class: "pc-top" },
+        el("div", {}, el("h3", { class: "pc-name" }, client.fullName || client.firstName),
+          sub ? el("div", { class: "pc-sub" }, sub) : null, meta ? el("div", { class: "pc-meta" }, meta) : null),
+        o !== null ? el("div", { class: "pc-ovr" }, el("b", {}, o), el("span", {}, "OVR" + (d > 0 ? "  ▲ +" + d : ""))) : null),
+      el("div", { class: "pc-photo" }, client.photo ? el("img", { src: client.photo, alt: "" }) : el("span", { class: "ini" }, initials)),
+      (() => {
+        const has = (g, keys) => keys.some(([k]) => typeof cur[g][k] === "number");
+        const cols = [];
+        if (has("super6", S6)) cols.push(el("div", {}, el("h4", { class: "pc-h" }, "The Super 6"), rows("super6", S6, cur), total("Super 6 total", S6, "super6", cur)));
+        if (has("perf", PF)) cols.push(el("div", {}, el("h4", { class: "pc-h" }, "Performance"), rows("perf", PF, cur), total("Performance total", PF, "perf", cur)));
+        return el("div", { class: "pc-cols", style: cols.length === 1 ? "grid-template-columns:1fr" : "" }, cols);
+      })(),
+      mets.length ? el("div", { class: "pc-metrics" }, mets) : null,
+      el("div", { class: "pc-foot" },
+        el("span", {}, cur.label + (cur.date ? " · " + fmtShort(cur.date) : "")),
+        cur !== base ? el("span", { class: "lg" }, el("span", {}, el("i", { style: "background:#2b6f69" }), "Before"), el("span", {}, el("i", { style: "background:var(--gold)" }), "Gained")) : null,
+        el("span", { class: "handle" }, HANDLE))));
+  }
+  if (tests.length > 1) {
+    const btns = tests.map((t, i) => {
+      const b = el("button", { class: "pc-tab", type: "button", "aria-pressed": "false" }, t.label);
+      b.addEventListener("click", () => { btns.forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); draw(t); });
+      return b;
+    });
+    btns[btns.length - 1].setAttribute("aria-pressed", "true");
+    tabs.append(...btns);
+    wrap.append(tabs);
+  }
+  draw(tests[tests.length - 1]);
+  wrap.append(slot);
+  return wrap;
+}
+
+function tile(emoji, value, unit, hl) {
+  return el("div", { class: "tile" + (hl ? " hl" : "") },
+    el("div", { class: "ico" }, emoji),
+    el("div", { class: "big" }, value === null || value === undefined ? "–" : (typeof value === "number" ? value.toLocaleString("en-GB") : value)),
+    el("div", { class: "unit" }, unit));
+}
+
+function render({ client, checkins, tests = [] }) {
+  const latest = checkins[0];
+  const app = $("#app"); app.replaceChildren();
+  const lt = latest ? latest.targets : {};
+  const t = client.targets;
+
+  // ---- header ----
+  const name = client.firstName.toUpperCase();
+  const possessive = name.endsWith("S") ? name + "'" : name + "'S";
+  const status = [
+    client.week ? ["Week", client.week] : null,
+    client.phase ? ["Phase", client.phase] : null,
+    client.block ? ["Block", client.block] : null,
+    client.position ? ["Position", client.position] : null,
+  ].filter(Boolean);
+  app.append(el("header", {},
+    el("div", { class: "brandline" }, el("span", { class: "label" }, BRAND), el("span", { class: "label" }, "Your programme")),
+    el("h1", { class: "display title" }, possessive + " RUGBY ", el("span", { class: "gold" }, "ROAD MAP")),
+    el("p", { class: "subtitle" }, "Where you are, what you're working on this week, and where you're heading."),
+    status.length ? el("div", { class: "teal statusbar" }, status.map(([k, v]) =>
+      el("div", {}, el("span", { class: "label k" }, k), el("span", { class: "v" }, v)))) : null));
+
+  // ---- road map ----
+  app.append(el("section", {}, secTitle("Where you're at", "Tap a phase to see inside it"), roadMap(client)));
+
+  // ---- player card ----
+  if (tests.length) {
+    const scoreOf = (t) => { const v = [...Object.values(t.super6), ...Object.values(t.perf)].filter(x => typeof x === "number");
+      return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+    const now = scoreOf(tests[tests.length - 1]), gain = tests.length > 1 ? now - scoreOf(tests[0]) : 0;
+    const drawer = el("div", { class: "pc-drawer", id: "pc-drawer" });
+    let built = false;
+    const teaser = el("button", { class: "teal pc-teaser", type: "button", "aria-expanded": "false", "aria-controls": "pc-drawer" },
+      now !== null ? el("div", { class: "badge" }, el("b", {}, now), el("span", {}, "OVR")) : null,
+      el("div", { class: "txt" }, el("div", { class: "display" }, "Your player card"),
+        el("small", {}, gain > 0 ? [el("span", { class: "up" }, "▲ +" + gain), " since your baseline"] : (tests.length > 1 ? "Compare every test" : "Your starting point"))),
+      el("div", { class: "go" }, el("span", {}, "View card"), el("i", {}, "▾")));
+    teaser.addEventListener("click", () => {
+      const open = teaser.getAttribute("aria-expanded") === "true";
+      if (!built) { drawer.append(playerCard(client, tests)); built = true; }
+      teaser.setAttribute("aria-expanded", String(!open));
+      drawer.classList.toggle("open", !open);
+      teaser.querySelector(".go span").textContent = open ? "View card" : "Hide card";
+    });
+    app.append(el("section", {}, teaser, drawer));
+  }
+
+  // ---- goals ----
+  const goal = (kicker, title, txt) => el("div", { class: "teal goal" },
+    el("span", { class: "label" }, kicker), el("h3", { class: "display" }, title),
+    txt ? el("p", { class: "pre" }, txt) : el("p", { class: "empty" }, "We'll lock this in together."));
+  app.append(el("section", {}, secTitle("Your goals"),
+    el("div", { class: "grid g2" },
+      goal("Long term", "The big goal", client.longTermGoal),
+      goal("This season", "In-season goal", client.inSeasonGoal))));
+
+  // ---- daily targets ----
+  if (t.calories || t.protein || t.carbs || t.fat || t.water) {
+    app.append(el("section", {}, secTitle("Your daily targets", "Every day"),
+      el("div", { class: "grid g5" },
+        tile("🔥", t.calories, "Calories", true),
+        tile("🥩", t.protein, "Protein (g)"),
+        tile("🍚", t.carbs, "Carbs (g)"),
+        tile("🥑", t.fat, "Fat (g)"),
+        tile("💧", t.water, "Water (L)"))));
+  }
+
+  // ---- weekly targets ----
+  if (latest) {
+    const wt =(emoji, title, txt) => txt ? el("div", { class: "wt" }, el("h3", {}, el("span", {}, emoji), title), el("p", { class: "pre" }, txt)) : null;
+    const cards = [
+      wt("😴", "Sleep", lt.sleep),
+      wt("💧", "Hydration", lt.water),
+      wt("🍎", "Nutrition", lt.nutrition),
+      wt("🏋️", "Training", lt.training),
+    ].filter(Boolean);
+    if (cards.length || latest.focus) {
+      const sec = el("section", {}, secTitle("Your targets this week", "Updated " + fmtShort(latest.date)));
+      if (cards.length) sec.append(el("div", { class: "grid g4" }, cards));
+      if (latest.focus) {
+        const pts = latest.focus.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
+          const m = l.match(/^([^:]{2,60}):\s*(.+)$/);
+          return el("p", { class: "fp" }, m ? [el("b", {}, m[1] + ": "), m[2]] : l);
+        });
+        sec.append(el("div", { class: "teal focus" }, el("h3", { class: "display" }, "⚡ Focus points"), pts));
+      }
+      app.append(sec);
+    }
+  }
+
+  // ---- last check-in ----
+  if (!latest) {
+    app.append(el("section", {}, secTitle("Your last check-in"),
+      el("div", { class: "ci" }, el("div", { class: "ci-body" }, el("p", { style: "margin:0" }, "Your check-in notes will land here after your first check-in.")))));
+  } else {
+    app.append(el("section", {}, secTitle("Your last check-in", fmtDate(latest.date)),
+      el("div", { class: "ci" },
+        el("div", { class: "teal ci-head" },
+          el("h3", { class: "display" }, latest.week ? `Week ${latest.week} check-in` : "Check-in"),
+          latest.light ? el("span", { class: "light " + latest.light }, el("i"), lightText[latest.light] || latest.light) : null),
+        el("div", { class: "ci-body" }, checkinBody(latest, true)))));
+
+    if (checkins.length > 1) {
+      const sec = el("section", {}, secTitle("Previous check-ins"));
+      checkins.slice(1).forEach(c => sec.append(el("details", { class: "hist" },
+        el("summary", {}, el("span", { class: "display" }, `${c.week ? "Week " + c.week + " · " : ""}${fmtShort(c.date)}`),
+          c.light ? el("span", { class: "light " + c.light }, el("i"), c.light) : el("span")),
+        el("div", { class: "ci-body" }, checkinBody(c, false)))));
+      app.append(sec);
+    }
+  }
+
+  app.append(el("footer", {}, el("span", { class: "label" }, BRAND), el("br"), "Questions? Message me on WhatsApp."));
+  requestAnimationFrame(() => document.querySelectorAll(".bar > i").forEach(b => b.style.width = b.dataset.w + "%"));
+  document.title = `${client.firstName}'s Rugby Road Map`;
+}
+
+(async function init() {
+  const m = location.pathname.match(/^\/c\/([^\/]+)\/?$/);
+  if (!m) return message("Hold up", "Use the personal link your coach sent you to see your road map.");
+  try {
+    const res = await fetch(`/.netlify/functions/dashboard?slug=${encodeURIComponent(m[1])}`);
+    if (res.status === 404) return message("Link not recognised", "Double-check the link, or message your coach and they'll sort it.");
+    if (!res.ok) return message("Something went wrong", "Give it a minute and refresh. If it keeps happening, message your coach.");
+    render(await res.json());
+  } catch (e) {
+    message("Can't load right now", "Check your connection and refresh.");
+  }
+})();
+</script>
+</body>
+</html>
