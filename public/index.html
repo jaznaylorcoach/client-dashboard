@@ -314,7 +314,7 @@ function checkinBody(c, full) {
       el("div", { class: "ring", style: `--p:${pct}` }, el("div", {}, el("div", {}, el("b", {}, `${c.sessionsDone}/${c.sessionsPlanned}`), el("span", {}, "Sessions"))))));
   } else out.push(meters);
   if (c.wins) out.push(el("div", { class: "note win" }, el("span", { class: "label" }, "Wins"), el("p", { class: "pre" }, c.wins)));
-  if (c.workOns) out.push(el("div", { class: "note" }, el("span", { class: "label" }, "Work ons"), el("p", { class: "pre" }, c.workOns)));
+  if (c.workOns) out.push(el("div", { class: "note" }, el("span", { class: "label" }, "Setbacks / work ons"), el("p", { class: "pre" }, c.workOns)));
   if (full && c.phaseObjectives) out.push(el("p", { class: "obj" }, el("b", {}, "Phase objectives: "), c.phaseObjectives));
   return out;
 }
