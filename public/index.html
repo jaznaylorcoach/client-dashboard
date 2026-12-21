@@ -70,6 +70,10 @@ section { margin-top: 40px; }
 .sec-title .label { font-size: 12px; color: var(--muted); }
 
 /* ---------- road map ---------- */
+.rehab { padding: 22px; border-radius: 12px; }
+.rehab .display { color: var(--gold); font-size: 34px; }
+.rehab .weeks { font-family: var(--font-display); font-size: 22px; text-transform: uppercase; margin-top: 8px; color: #fff; }
+.rehab .inj { color: var(--sage); margin-top: 6px; font-size: 14px; }
 .mapcard { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 10px 24px -16px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.08); }
 .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .step { appearance: none; font: inherit; cursor: pointer; text-align: center; padding: 14px 6px 12px; border-radius: 12px;
@@ -446,7 +450,14 @@ function render({ client, checkins, tests = [] }) {
   // ---- header ----
   const name = client.firstName.toUpperCase();
   const possessive = name.endsWith("S") ? name + "'" : name + "'S";
-  const status = [
+  const postOp = client.surgeryDate
+    ? Math.max(0, Math.floor((Date.now() - new Date(client.surgeryDate).getTime()) / 6048e5)) : null;
+  const rehab = postOp !== null;
+  const status = rehab ? [
+    ["Phase", "Injury comeback"],
+    ["Post-op", `${postOp} wk${postOp === 1 ? "" : "s"}`],
+    client.position ? ["Position", client.position] : null,
+  ].filter(Boolean) : [
     client.week ? ["Week", client.week] : null,
     client.phase ? ["Phase", client.phase] : null,
     client.block ? ["Block", client.block] : null,
@@ -460,7 +471,14 @@ function render({ client, checkins, tests = [] }) {
       el("div", {}, el("span", { class: "label k" }, k), el("span", { class: "v" }, v)))) : null));
 
   // ---- road map ----
-  app.append(el("section", {}, secTitle("Where you're at", "Tap a phase to see inside it"), roadMap(client)));
+  if (rehab) {
+    app.append(el("section", {}, secTitle("Where you're at"), el("div", { class: "teal rehab" },
+      el("div", { class: "display" }, "Injury comeback"),
+      el("div", { class: "weeks" }, `${postOp} week${postOp === 1 ? "" : "s"} post-op`),
+      client.injury ? el("div", { class: "inj" }, client.injury) : null)));
+  } else {
+    app.append(el("section", {}, secTitle("Where you're at", "Tap a phase to see inside it"), roadMap(client)));
+  }
 
   // ---- player card ----
   if (tests.length) {

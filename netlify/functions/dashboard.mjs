@@ -194,6 +194,8 @@ export default async (req) => {
       block: sel(p["Current block"]),
       week: num(p["Programme week"]) ?? weeksSince(date(p["Joined"])),
       joined: date(p["Joined"]),
+      surgeryDate: date(p["Surgery date"]),
+      injury: text(p["Injury"]),
       programmeEnd: date(p["Programme end"]),
       longTermGoal: text(p["Long-term goal"]),
       inSeasonGoal: text(p["In-season goal"]),
